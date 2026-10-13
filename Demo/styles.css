@@ -1,0 +1,42 @@
+.square{
+    height: 200px;
+    width: 200px;
+    background-color: #c55151;
+    transition-property: background-color, transform;
+    transition-duration: 600ms;
+    transition-timing-function: ease-in-out;
+}
+
+.square:hover {
+    transform: translate(2px, 0px) scale(0.5);
+    background-color: #51c5c5;
+    transition-property: background-color, transform, filter;
+    transition-duration: 600ms;
+    filter:blur(25em);
+    transition-timing-function: ease-in-out;
+}
+
+.circle{
+    height: 200px;
+    width: 200px;
+    background-color: #f100e5;
+    border-radius: 100%;
+    animation-name: colors;
+    animation-duration: 2s;
+    animation-iteration-count: infinite;
+    animation-timing-function: ease-in-out;
+}
+
+@keyframes colors{
+    0%{
+        background-color: #ffd013;
+    }
+    25%{
+        background-color: #51c5c5;
+        transform: translate(200px);
+    }
+    100%{
+        background-color: #c55151;
+        transform: translate(100px);
+    }
+}
