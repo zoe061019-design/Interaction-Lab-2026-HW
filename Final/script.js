@@ -13,6 +13,8 @@ const stage = document.querySelector("#stage");
 const sushi = [...document.querySelectorAll(".sushi")];
 const stopButton = document.querySelector("#stopButton");
 const speedButton = document.querySelector("#speedButton");
+const watermelonHover = document.querySelector("#watermelonHover");
+const watermelonGif = document.querySelector("#watermelonGif");
 
 let paused = false;
 let speeding = false;
@@ -92,6 +94,27 @@ speedButton.addEventListener("keyup", event => {
     endSpeed();
   }
 });
+
+function restartWatermelonGif() {
+  if (!watermelonGif) return;
+  const src = watermelonGif.dataset.gifSrc;
+  if (!src) return;
+
+  watermelonHover?.classList.add("is-hovered");
+  watermelonGif.removeAttribute("src");
+  requestAnimationFrame(() => {
+    watermelonGif.src = src;
+  });
+}
+
+function endWatermelonHover() {
+  watermelonHover?.classList.remove("is-hovered");
+}
+
+watermelonHover?.addEventListener("mouseenter", restartWatermelonGif);
+watermelonHover?.addEventListener("mouseleave", endWatermelonHover);
+watermelonHover?.addEventListener("focusin", restartWatermelonGif);
+watermelonHover?.addEventListener("focusout", endWatermelonHover);
 
 // Keep the sushi ready for links later without navigating anywhere yet.
 sushi.forEach(item => {
