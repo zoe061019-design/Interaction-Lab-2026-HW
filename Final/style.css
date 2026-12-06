@@ -41,81 +41,6 @@ body {
   pointer-events: none;
 }
 
-.watermelon-hover {
-  position: absolute;
-  left: 524px;
-  top: 568px;
-  width: 316px;
-  height: 209.174px;
-  z-index: 2;
-  cursor: pointer;
-  overflow: visible;
-}
-
-/* Default: use the matching background patch only over the embedded
-   "Thanks for rolling through!" area. This leaves the original watermelon
-   from the base artwork visible while hiding the message underneath it. */
-.watermelon-hover-patch {
-  position: absolute;
-  inset: 0;
-  width: 316px;
-  height: 209.174px;
-  display: block;
-  opacity: 1;
-  clip-path: inset(81px 76px 80.174px 72px);
-  pointer-events: none;
-  user-select: none;
-  -webkit-user-drag: none;
-}
-
-.watermelon-hover-gif {
-  position: absolute;
-  left: 19px;
-  top: 43px;
-  width: 245px;
-  height: 137px;
-  display: block;
-  object-fit: contain;
-  opacity: 0;
-  pointer-events: none;
-  user-select: none;
-  -webkit-user-drag: none;
-}
-
-.watermelon-message {
-  position: absolute;
-  left: 72px;
-  top: 81px;
-  width: 168px;
-  opacity: 0;
-  pointer-events: none;
-  font-family: "Caesar Dressing", fantasy;
-  font-size: 20px;
-  line-height: 1.2;
-  color: #000;
-  text-align: left;
-}
-
-/* Hover: clear the whole original watermelon area and show the transparent GIF. */
-.watermelon-hover:hover .watermelon-hover-patch,
-.watermelon-hover.is-hovered .watermelon-hover-patch {
-  clip-path: inset(0);
-}
-
-.watermelon-hover:hover .watermelon-hover-gif,
-.watermelon-hover.is-hovered .watermelon-hover-gif {
-  opacity: 1;
-}
-
-/* After the GIF finishes, reveal the message instead of leaving the GIF on top. */
-.watermelon-hover.show-message .watermelon-hover-gif {
-  opacity: 0;
-}
-
-.watermelon-hover.show-message .watermelon-message {
-  opacity: 1;
-}
-
 .sushi-layer {
   position: absolute;
   left: 0;
@@ -147,7 +72,6 @@ body {
   transform-origin: center 68%;
 }
 
-/* Hovering anywhere on the sushi + plate area enlarges the artwork. */
 .sushi:hover,
 .sushi:focus-visible {
   z-index: 5;
@@ -184,8 +108,7 @@ body {
 }
 
 .hitbox:focus-visible,
-.sushi:focus-visible,
-.watermelon-hover:focus-visible {
+.sushi:focus-visible {
   outline: 3px solid rgba(255,255,255,.85);
   outline-offset: 2px;
 }
