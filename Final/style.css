@@ -49,6 +49,7 @@ body {
   height: 209.174px;
   z-index: 2;
   cursor: pointer;
+  overflow: visible;
 }
 
 .watermelon-hover-patch {
@@ -77,10 +78,28 @@ body {
   -webkit-user-drag: none;
 }
 
+.watermelon-message {
+  position: absolute;
+  left: 72px;
+  top: 81px;
+  width: 168px;
+  opacity: 0;
+  pointer-events: none;
+  font-family: "Caesar Dressing", fantasy;
+  font-size: 20px;
+  line-height: 1.2;
+  color: #000;
+  text-align: left;
+}
+
 .watermelon-hover:hover .watermelon-hover-patch,
 .watermelon-hover:hover .watermelon-hover-gif,
 .watermelon-hover.is-hovered .watermelon-hover-patch,
 .watermelon-hover.is-hovered .watermelon-hover-gif {
+  opacity: 1;
+}
+
+.watermelon-hover.show-message .watermelon-message {
   opacity: 1;
 }
 
@@ -138,7 +157,8 @@ body {
 }
 
 .hitbox:focus-visible,
-.sushi:focus-visible {
+.sushi:focus-visible,
+.watermelon-hover:focus-visible {
   outline: 3px solid rgba(255,255,255,.85);
   outline-offset: 2px;
 }
