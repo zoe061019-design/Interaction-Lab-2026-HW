@@ -16,9 +16,9 @@ const stopButton = document.querySelector("#stopButton");
 const speedButton = document.querySelector("#speedButton");
 const watermelonHover = document.querySelector("#watermelonHover");
 const watermelonGif = document.querySelector("#watermelonGif");
-const watermelonMessage = document.querySelector("#watermelonMessage");
 
 let paused = false;
+let hoverPaused = false;
 let speeding = false;
 let distance = 0;
 let previousTime = performance.now();
@@ -56,7 +56,7 @@ function animate(now) {
   const dt = Math.min((now - previousTime) / 1000, 0.05);
   previousTime = now;
 
-  if (!paused) {
+  if (!paused && !hoverPaused) {
     const speed = DEFAULT_SPEED * (speeding ? FAST_MULTIPLIER : 1);
     distance = (distance + speed * dt) % LOOP_WIDTH;
     render();
@@ -72,7 +72,7 @@ stopButton.addEventListener("click", () => {
 });
 
 function startSpeed() {
-  if (!paused) speeding = true;
+  if (!paused && !hoverPaused) speeding = true;
 }
 
 function endSpeed() {
@@ -95,6 +95,28 @@ speedButton.addEventListener("keyup", event => {
   if (event.key === " " || event.key === "Enter") {
     event.preventDefault();
     endSpeed();
+  }
+});
+
+function pauseForSushiHover() {
+  hoverPaused = true;
+  speeding = false;
+  previousTime = performance.now();
+}
+
+function resumeAfterSushiHover() {
+  hoverPaused = false;
+  previousTime = performance.now();
+}
+
+sushi.forEach(item => {
+  item.addEventListener("mouseenter", pauseForSushiHover);
+  item.addEventListener("mouseleave", resumeAfterSushiHover);
+  item.addEventListener("focusin", pauseForSushiHover);
+  item.addEventListener("focusout", resumeAfterSushiHover);
+
+  if (item.getAttribute("href") === "#") {
+    item.addEventListener("click", event => event.preventDefault());
   }
 });
 
@@ -126,15 +148,6 @@ watermelonHover?.addEventListener("mouseenter", restartWatermelonGif);
 watermelonHover?.addEventListener("mouseleave", endWatermelonHover);
 watermelonHover?.addEventListener("focusin", restartWatermelonGif);
 watermelonHover?.addEventListener("focusout", endWatermelonHover);
-
-// Magazine does not have a final destination yet.
-sushi.forEach(item => {
-  item.addEventListener("click", event => {
-    if (item.getAttribute("href") === "#") {
-      event.preventDefault();
-    }
-  });
-});
 
 window.addEventListener("resize", resizeStage);
 
