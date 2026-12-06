@@ -41,6 +41,49 @@ body {
   pointer-events: none;
 }
 
+.watermelon-hover {
+  position: absolute;
+  left: 524px;
+  top: 568px;
+  width: 316px;
+  height: 209.174px;
+  z-index: 2;
+  cursor: pointer;
+}
+
+.watermelon-hover-patch {
+  position: absolute;
+  inset: 0;
+  width: 316px;
+  height: 209.174px;
+  display: block;
+  opacity: 0;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.watermelon-hover-gif {
+  position: absolute;
+  left: 19px;
+  top: 43px;
+  width: 245px;
+  height: 137px;
+  display: block;
+  object-fit: cover;
+  opacity: 0;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.watermelon-hover:hover .watermelon-hover-patch,
+.watermelon-hover:hover .watermelon-hover-gif,
+.watermelon-hover.is-hovered .watermelon-hover-patch,
+.watermelon-hover.is-hovered .watermelon-hover-gif {
+  opacity: 1;
+}
+
 .sushi-layer {
   position: absolute;
   left: 0;
