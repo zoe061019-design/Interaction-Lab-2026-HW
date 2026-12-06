@@ -7,6 +7,7 @@ const DEFAULT_SPEED = LOOP_WIDTH / 24;
 
 // Figma's speed-up motion is a 2-second loop, so 24s / 2s = 12×.
 const FAST_MULTIPLIER = 12;
+const WATERMELON_GIF_DURATION = 12000;
 
 const shell = document.querySelector("#pageShell");
 const stage = document.querySelector("#stage");
@@ -15,11 +16,13 @@ const stopButton = document.querySelector("#stopButton");
 const speedButton = document.querySelector("#speedButton");
 const watermelonHover = document.querySelector("#watermelonHover");
 const watermelonGif = document.querySelector("#watermelonGif");
+const watermelonMessage = document.querySelector("#watermelonMessage");
 
 let paused = false;
 let speeding = false;
 let distance = 0;
 let previousTime = performance.now();
+let watermelonTimer = null;
 
 function resizeStage() {
   const scale = Math.min(
@@ -96,19 +99,27 @@ speedButton.addEventListener("keyup", event => {
 });
 
 function restartWatermelonGif() {
-  if (!watermelonGif) return;
+  if (!watermelonGif || !watermelonHover) return;
   const src = watermelonGif.dataset.gifSrc;
   if (!src) return;
 
-  watermelonHover?.classList.add("is-hovered");
+  clearTimeout(watermelonTimer);
+  watermelonHover.classList.add("is-hovered");
+  watermelonHover.classList.remove("show-message");
+
   watermelonGif.removeAttribute("src");
   requestAnimationFrame(() => {
     watermelonGif.src = src;
   });
+
+  watermelonTimer = window.setTimeout(() => {
+    watermelonHover.classList.add("show-message");
+  }, WATERMELON_GIF_DURATION);
 }
 
 function endWatermelonHover() {
-  watermelonHover?.classList.remove("is-hovered");
+  clearTimeout(watermelonTimer);
+  watermelonHover?.classList.remove("is-hovered", "show-message");
 }
 
 watermelonHover?.addEventListener("mouseenter", restartWatermelonGif);
@@ -116,7 +127,7 @@ watermelonHover?.addEventListener("mouseleave", endWatermelonHover);
 watermelonHover?.addEventListener("focusin", restartWatermelonGif);
 watermelonHover?.addEventListener("focusout", endWatermelonHover);
 
-// Keep the sushi ready for links later without navigating anywhere yet.
+// Magazine does not have a final destination yet.
 sushi.forEach(item => {
   item.addEventListener("click", event => {
     if (item.getAttribute("href") === "#") {
