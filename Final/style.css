@@ -52,13 +52,17 @@ body {
   overflow: visible;
 }
 
+/* Default: use the matching background patch only over the embedded
+   "Thanks for rolling through!" area. This leaves the original watermelon
+   from the base artwork visible while hiding the message underneath it. */
 .watermelon-hover-patch {
   position: absolute;
   inset: 0;
   width: 316px;
   height: 209.174px;
   display: block;
-  opacity: 0;
+  opacity: 1;
+  clip-path: inset(81px 76px 80.174px 72px);
   pointer-events: none;
   user-select: none;
   -webkit-user-drag: none;
@@ -71,7 +75,7 @@ body {
   width: 245px;
   height: 137px;
   display: block;
-  object-fit: cover;
+  object-fit: contain;
   opacity: 0;
   pointer-events: none;
   user-select: none;
@@ -92,11 +96,20 @@ body {
   text-align: left;
 }
 
+/* Hover: clear the whole original watermelon area and show the transparent GIF. */
 .watermelon-hover:hover .watermelon-hover-patch,
+.watermelon-hover.is-hovered .watermelon-hover-patch {
+  clip-path: inset(0);
+}
+
 .watermelon-hover:hover .watermelon-hover-gif,
-.watermelon-hover.is-hovered .watermelon-hover-patch,
 .watermelon-hover.is-hovered .watermelon-hover-gif {
   opacity: 1;
+}
+
+/* After the GIF finishes, reveal the message instead of leaving the GIF on top. */
+.watermelon-hover.show-message .watermelon-hover-gif {
+  opacity: 0;
 }
 
 .watermelon-hover.show-message .watermelon-message {
@@ -121,6 +134,7 @@ body {
   display: block;
   pointer-events: auto;
   cursor: pointer;
+  z-index: 1;
 }
 
 .sushi img {
@@ -129,6 +143,19 @@ body {
   height: 261px;
   user-select: none;
   -webkit-user-drag: none;
+  transition: transform 160ms ease;
+  transform-origin: center 68%;
+}
+
+/* Hovering anywhere on the sushi + plate area enlarges the artwork. */
+.sushi:hover,
+.sushi:focus-visible {
+  z-index: 5;
+}
+
+.sushi:hover img,
+.sushi:focus-visible img {
+  transform: scale(1.14);
 }
 
 .hitbox {
