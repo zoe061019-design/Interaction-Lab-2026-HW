@@ -4,7 +4,9 @@ const DESIGN_HEIGHT = 843;
 const LOOP_WIDTH = 2604;
 const LOOP_MIN = -283;
 const DEFAULT_SPEED = LOOP_WIDTH / 24;
-const FAST_MULTIPLIER = 3;
+
+// Figma's speed-up motion is a 2-second loop, so 24s / 2s = 12×.
+const FAST_MULTIPLIER = 12;
 
 const shell = document.querySelector("#pageShell");
 const stage = document.querySelector("#stage");
@@ -91,6 +93,7 @@ speedButton.addEventListener("keyup", event => {
   }
 });
 
+// Keep the sushi ready for links later without navigating anywhere yet.
 sushi.forEach(item => {
   item.addEventListener("click", event => {
     if (item.getAttribute("href") === "#") {
