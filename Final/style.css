@@ -1,0 +1,114 @@
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  background: #fff;
+  overflow: hidden;
+}
+
+.page-shell {
+  position: relative;
+  margin-left: auto;
+  margin-right: auto;
+  width: 1440px;
+  height: 843px;
+  overflow: hidden;
+}
+
+.stage {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1440px;
+  height: 843px;
+  transform-origin: top left;
+  overflow: hidden;
+}
+
+.frame-art {
+  position: absolute;
+  inset: 0;
+  width: 1440px;
+  height: 843px;
+  display: block;
+  user-select: none;
+  pointer-events: none;
+}
+
+.sushi-layer {
+  position: absolute;
+  left: 0;
+  top: 83px;
+  width: 2321px;
+  height: 261px;
+  pointer-events: none;
+}
+
+.sushi {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 258px;
+  height: 261px;
+  display: block;
+  pointer-events: auto;
+  cursor: pointer;
+  z-index: 1;
+}
+
+.sushi img {
+  display: block;
+  width: 258px;
+  height: 261px;
+  user-select: none;
+  -webkit-user-drag: none;
+  transition: transform 160ms ease;
+  transform-origin: center 68%;
+}
+
+.sushi:hover,
+.sushi:focus-visible {
+  z-index: 5;
+}
+
+.sushi:hover img,
+.sushi:focus-visible img {
+  transform: scale(1.14);
+}
+
+.hitbox {
+  position: absolute;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  touch-action: none;
+}
+
+.stop-hitbox {
+  left: 30.8px;
+  top: 749.8px;
+  width: 166.2px;
+  height: 58.2px;
+}
+
+.speed-hitbox {
+  left: 218.8px;
+  top: 749.8px;
+  width: 216.5px;
+  height: 58.2px;
+}
+
+.hitbox:focus-visible,
+.sushi:focus-visible {
+  outline: 3px solid rgba(255,255,255,.85);
+  outline-offset: 2px;
+}
