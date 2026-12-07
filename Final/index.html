@@ -6,13 +6,19 @@
   <title>Zoe's Sushi Express</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caesar+Dressing&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caesar+Dressing&family=Caprasimo&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <div class="page-shell" id="pageShell">
     <main class="stage" id="stage" aria-label="Zoe's Sushi Express">
       <img class="frame-art" src="assets/frame2-base.png" alt="Zoe's Sushi Express illustrated sushi counter">
+
+      <canvas id="titlePatch" width="210" height="76" aria-hidden="true" style="position:absolute;left:45px;top:43.96px;width:210px;height:72.64px;pointer-events:none;"></canvas>
+      <header id="portfolioTitle" style="position:absolute;left:54px;top:48px;color:#211814;font-family:'Caprasimo',Georgia,serif;font-weight:400;pointer-events:none;visibility:hidden;">
+        <h1 style="font-size:22px;line-height:1.15;font-weight:400;margin:0;">Zoe Cheng</h1>
+        <p style="font-size:15px;line-height:1.2;margin:12px 0 0;white-space:nowrap;">Parsons Interaction Lab - Fall 2026</p>
+      </header>
 
       <div class="sushi-layer" id="sushiLayer">
         <a class="sushi" data-base-x="0" href="https://zoe061019-design.github.io/Interaction-Lab-2026-HW/HW3/index.html" aria-label="Recipe project">
@@ -43,6 +49,63 @@
     </main>
   </div>
 
+  <script>
+    // Restore the illustrated texture behind the old, flattened heading.
+    // Only this small patch is affected; all sushi and controls remain unchanged.
+    (() => {
+      const art = document.querySelector(".frame-art");
+      const patch = document.getElementById("titlePatch");
+      const title = document.getElementById("portfolioTitle");
+      function replaceHeading() {
+        if (!art.naturalWidth) return;
+        const ctx = patch.getContext("2d", { willReadFrequently: true });
+        const w = patch.width, h = patch.height;
+        ctx.drawImage(art, 45, 46, w, h, 0, 0, w, h);
+        const data = ctx.getImageData(0, 0, w, h);
+        const src = new Uint8ClampedArray(data.data);
+        const mask = new Uint8Array(w * h);
+        for (let y = 2; y < h - 2; y++) {
+          for (let x = 2; x < w - 2; x++) {
+            const i = (y * w + x) * 4;
+            if (Math.max(src[i], src[i + 1], src[i + 2]) < 150) {
+              for (let dy = -2; dy <= 2; dy++) {
+                for (let dx = -2; dx <= 2; dx++) {
+                  mask[(y + dy) * w + x + dx] = 1;
+                }
+              }
+            }
+          }
+        }
+        const directions = [[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,1],[1,-1],[-1,-1]];
+        for (let y = 0; y < h; y++) {
+          for (let x = 0; x < w; x++) {
+            if (!mask[y * w + x]) continue;
+            const sums = [0,0,0]; let total = 0;
+            for (const [dx,dy] of directions) {
+              for (let d = 1; d <= 35; d++) {
+                const xx = x + dx*d, yy = y + dy*d;
+                if (xx < 0 || xx >= w || yy < 0 || yy >= h) break;
+                if (mask[yy*w+xx]) continue;
+                const j = (yy*w+xx)*4, weight = 1 / (d * Math.hypot(dx,dy));
+                for (let k = 0; k < 3; k++) sums[k] += src[j+k]*weight;
+                total += weight;
+                break;
+              }
+            }
+            if (total) {
+              const i = (y*w+x)*4;
+              const grain = ((x*73+y*137)%11)-5;
+              for (let k = 0; k < 3; k++) data.data[i+k] = sums[k]/total+grain;
+            }
+          }
+        }
+        ctx.putImageData(data, 0, 0);
+        title.style.visibility = "visible";
+      }
+      if (art.complete && art.naturalWidth) replaceHeading();
+      else art.addEventListener("load", replaceHeading, { once: true });
+    })();
+  </script>
   <script src="script.js"></script>
 </body>
 </html>
